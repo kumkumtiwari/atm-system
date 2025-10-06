@@ -1,0 +1,76 @@
+<!-- src/main/resources/templates/success.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Welcome - Secure ATM</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+        body {
+            background: radial-gradient(circle at center, #4caf50, #1b5e20);
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .success-box {
+            background-color: rgba(0, 0, 0, 0.85);
+            border-radius: 20px;
+            padding: 40px;
+            width: 500px;
+            text-align: center;
+            box-shadow: 0 0 20px #00e676;
+            animation: glow 3s infinite ease-in-out;
+        }
+
+        @keyframes glow {
+            0% {
+                box-shadow: 0 0 15px #00e676;
+            }
+            50% {
+                box-shadow: 0 0 30px #00e676;
+            }
+            100% {
+                box-shadow: 0 0 15px #00e676;
+            }
+        }
+
+        .success-box h2 {
+            color: #00e676;
+            margin-bottom: 20px;
+        }
+
+        .success-box p {
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .success-box .btn {
+            background-color: #00e676;
+            color: black;
+            font-weight: bold;
+            border: none;
+        }
+
+        .success-box .btn:hover {
+            background-color: #00c853;
+        }
+
+        .atm-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+            color: #00e676;
+        }
+    </style>
+</head>
+<body>
+<div class="success-box">
+  <div class="atm-icon">🏦</div>
+  <h2>Access Granted!</h2>
+  <p>Welcome to Secure ATM. Your identity has been successfully verified.</p>
+  <a href="#" class="btn btn-lg w-100">Proceed to Dashboard</a>
+</div>
+</body>
+</html>

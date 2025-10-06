@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ATM Dashboard</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+        }
+        .dashboard {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            width: 400px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        .dashboard h2 {
+            margin-bottom: 20px;
+        }
+        .atm-btn {
+            width: 100%;
+            margin: 10px 0;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .atm-btn:hover {
+            transform: scale(1.05);
+        }
+        .balance { background: #4caf50; }
+        .withdraw { background: #f44336; }
+        .deposit { background: #2196f3; }
+        .logout { background: #ff9800; }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <h2>Welcome to Secure ATM</h2>
+    <form action="/balance" method="get">
+        <button class="atm-btn balance">Check Balance</button>
+    </form>
+    <form action="/withdraw" method="get">
+        <button class="atm-btn withdraw">Withdraw Money</button>
+    </form>
+    <form action="/deposit" method="get">
+        <button class="atm-btn deposit">Deposit Money</button>
+    </form>
+    <form action="/logout" method="get">
+        <button class="atm-btn logout">Logout</button>
+    </form>
+</div>
+
+<!-- JavaScript for confirmation -->
+<script>
+        function confirmAction(action) {
+            return confirm("Are you sure you want to " + action + "?");
+        }
+
+        // Example: Add confirm for withdraw and deposit
+        document.querySelector('.btn-danger').onclick = function() {
+            return confirmAction("withdraw money");
+        };
+        document.querySelector('.btn-warning').onclick = function() {
+            return confirmAction("deposit money");
+        };
+    </script>
+</body>
+</html>

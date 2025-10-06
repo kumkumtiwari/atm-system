@@ -1,0 +1,90 @@
+<!-- src/main/resources/templates/otp.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Send OTP - Secure ATM</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(to right, #283e51, #485563);
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .otp-form-box {
+            background-color: rgba(0, 0, 0, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            width: 400px;
+            box-shadow: 0 0 25px #00ffcc;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .otp-form-box h3 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #00ffcc;
+        }
+
+        .otp-form-box label {
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        .otp-form-box input {
+            background-color: #111;
+            color: #0f0;
+            border: 2px solid #0f0;
+            font-size: 18px;
+        }
+
+        .otp-form-box input:focus {
+            background-color: #000;
+            border-color: #0ff;
+            box-shadow: none;
+        }
+
+        .otp-form-box button {
+            background-color: #00ffcc;
+            border: none;
+            color: black;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .text-danger {
+            font-size: 14px;
+            color: red;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+<div class="otp-form-box">
+    <h3> Send OTP</h3>
+    <form th:action="@{/send-otp}" method="post">
+        <div class="mb-3">
+            <label for="cardNumber">Card Number</label>
+            <input type="text" class="form-control" id="cardNumber" name="cardNumber" required>
+        </div>
+        <button type="submit" class="btn btn-block w-100">Send OTP</button>
+    </form>
+
+    <!-- Error message -->
+    <div th:if="${error}" class="text-danger" th:text="${error}"></div>
+</div>
+</body>
+</html>
